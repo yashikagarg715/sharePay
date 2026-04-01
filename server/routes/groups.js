@@ -37,6 +37,7 @@ router.get("/:id", auth, async (req, res) => {
 });
 
 // 👉 DELETE a group
-router.delete("/:id", auth, deleteGroup);
+router.delete("/delete-group/:id", deleteGroup);
+
 
 module.exports = router;

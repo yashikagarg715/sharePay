@@ -3,7 +3,7 @@ const User = require("../models/User");  // ✅ FIXED MODEL IMPORT
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// ⭐ REGISTER USER
+// REGISTER USER
 exports.registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -36,7 +36,7 @@ exports.registerUser = async (req, res) => {
   }
 };
 
-// ⭐ LOGIN USER + JWT
+//  LOGIN USER + JWT
 exports.loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -49,7 +49,7 @@ exports.loginUser = async (req, res) => {
     if (!isMatch)
       return res.status(400).json({ message: "Invalid email or password" });
 
-    // 🔥 Generate token
+    //  Generate token
     const token = jwt.sign(
       { id: user._id },
       process.env.JWT_SECRET || "default_secret",
